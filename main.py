@@ -6,7 +6,7 @@ from util.error import LanguageError
 def main():
     print("BOB_Math: ")
     lexer = Lexer()
-    parser = Parser()
+    #parser = Parser()
 
     while True: 
         line = input("> ")
@@ -14,10 +14,12 @@ def main():
         if line == "": continue
 
         try:
+
             line = SourceLine(line)
             tokens = lexer.make_tokens(line)
-            tree = parser.make_tree(tokens)
-            print(tree.interpret())
+            print(tokens)
+            #tree = parser.make_tree(tokens)
+            #print(tree.interpret())
 
         except LanguageError as error:
                print(error)

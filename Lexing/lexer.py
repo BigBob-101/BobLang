@@ -32,31 +32,27 @@ class Lexer:
 
     #goes to a fucntion for each token type 
     def make_token(self):
-        if self.line.next().isalpha():
-            return self.make_variable()
-
-        if self.line.next() in "=":
-            return self.make_assignment()
-        
-        if self.line.next() in "()|_^":
+        #punctuator add: {} , ; :
+        if self.line.next() in "()|_^'{''}',:":
             return self.make_punctuator()
 
-        if self.line.next() in "~+-*/%":
+        #operators add: = == != < >
+        if self.line.next() in "~+-*/%=<>!":
             return self.make_operator()
 
+        #numbers
         if self.line.next() in "0123456789.":
             return self.make_number()
+        
+    #Keyword (int,float,if,else,while,for,return)
+        if self.line.next().isalpha():
+            return self.make_keyword()
 
         self.line.take()
         raise LexerError(self.new_token("?"), "Unrecognized Symbol")
 
-    def make_variable(self):
-        self.line.take()
-        return self.new_token("Letter")
-
-    def make_assignment(self):
-        self.line.take()
-        return self.new_token("Assignment")
+    def make_identifier(self):
+        pass
 
     def make_punctuator(self):
         self.line.take()
@@ -68,6 +64,10 @@ class Lexer:
         if op == "*" and self.line.next() == "*":
             self.line.take()
 
+        if op == "=" and self.line.next() == "=":
+            self.line.take()
+
+
         return self.new_token("Operator")
 
     def make_number(self):
@@ -78,3 +78,21 @@ class Lexer:
             return self.new_token("Number")
 
         raise LexerError(self.new_token("Number"), "Numbers can have, at most, one decimal point")
+
+    def make_keyword(self):
+            keywords = [
+                        "thisnum", #int or any number,
+                        "float", #may not use
+                        "bif", #if statement
+                        "belse", #else statment
+                        "bile", #while
+                        "bor", #for 
+                        "bobturn" #return
+                            ]
+            while self.line.next().isalpha() and not self.line.finished():
+                self.line.take()
+    
+            if self.line.taken() in keywords:
+                return self.new_token("Keyword")
+            else:
+                return self.new_token("Identifier")

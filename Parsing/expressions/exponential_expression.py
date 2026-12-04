@@ -14,7 +14,7 @@ class ExponentialExpression(BinaryNode):
         return ExponentialExpression(node, op, right)
 
     def interpret(self):
-        left = self.left.iterpret()
+        left = self.left.interpret()
         right = self.right.interpret()
         return left ** right
     
