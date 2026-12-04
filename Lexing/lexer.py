@@ -30,7 +30,14 @@ class Lexer:
             self.line.take()
             self.line.ignore()
 
+    #goes to a fucntion for each token type 
     def make_token(self):
+        if self.line.next().isalpha():
+            return self.make_variable()
+
+        if self.line.next() in "=":
+            return self.make_assignment()
+        
         if self.line.next() in "()|_^":
             return self.make_punctuator()
 
@@ -42,6 +49,14 @@ class Lexer:
 
         self.line.take()
         raise LexerError(self.new_token("?"), "Unrecognized Symbol")
+
+    def make_variable(self):
+        self.line.take()
+        return self.new_token("Letter")
+
+    def make_assignment(self):
+        self.line.take()
+        return self.new_token("Assignment")
 
     def make_punctuator(self):
         self.line.take()

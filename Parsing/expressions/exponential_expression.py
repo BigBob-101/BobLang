@@ -12,3 +12,9 @@ class ExponentialExpression(BinaryNode):
         op = parser.take()
         right = ExponentialExpression.construct(parser)
         return ExponentialExpression(node, op, right)
+
+    def interpret(self):
+        left = self.left.iterpret()
+        right = self.right.interpret()
+        return left ** right
+    

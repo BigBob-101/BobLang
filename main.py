@@ -17,10 +17,10 @@ def main():
             line = SourceLine(line)
             tokens = lexer.make_tokens(line)
             tree = parser.make_tree(tokens)
-            print(tokens)
-            print(tree)
+            print(tree.interpret())
+
         except LanguageError as error:
-            print(error)
+               print(error)
         
 if __name__ == "__main__":
     main()
