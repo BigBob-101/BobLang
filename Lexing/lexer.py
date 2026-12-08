@@ -26,7 +26,7 @@ class Lexer:
         return tokens
 
     def ignore_spaces(self):
-        while self.line.next().isspace():
+        while self.line.next().isspace() and self.line.next() != "\n":
             self.line.take()
             self.line.ignore()
 
@@ -48,11 +48,12 @@ class Lexer:
         if self.line.next().isalpha():
             return self.make_keyword()
 
+        if self.line.next() in "\n":
+            self.line.take()
+            return self.new_token("NewLine")
+
         self.line.take()
         raise LexerError(self.new_token("?"), "Unrecognized Symbol")
-
-    def make_identifier(self):
-        pass
 
     def make_punctuator(self):
         self.line.take()
@@ -80,19 +81,23 @@ class Lexer:
         raise LexerError(self.new_token("Number"), "Numbers can have, at most, one decimal point")
 
     def make_keyword(self):
+            #keep this simple for now change later and add functions for declarations or return statements and other labels
             keywords = [
-                        "thisnum", #int or any number,
+                        "thisnum", #int or any number, variable_declaration
                         "float", #may not use
                         "bif", #if statement
                         "belse", #else statment
                         "bile", #while
                         "bor", #for 
-                        "bobturn" #return
+                        "bobturn" #return, 
                             ]
             while self.line.next().isalpha() and not self.line.finished():
                 self.line.take()
     
             if self.line.taken() in keywords:
-                return self.new_token("Keyword")
+                if self.line.taken() == "thisnum":
+                    return self.new_token("VariableDecloration")
+                else:
+                    return self.new_token("ReturnStatement")
             else:
                 return self.new_token("Identifier")

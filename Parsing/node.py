@@ -49,6 +49,7 @@ class PrimaryNode(Node, ABC):
     def tree_repr(self, prefix = " " * 4):
         return f"{type(self).__name__} ── {self.token}"
 
+
 class BinaryNode(Node, ABC):
     def __init__(self, left, op, right):
         self.left = left

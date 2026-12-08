@@ -1,6 +1,6 @@
 from .expressions.expression import Expression
+from .statements.statement import Statement
 from util.error import LanguageError
-
 
 class ParserError(LanguageError):
     pass
@@ -35,8 +35,9 @@ class Parser:
         raise ParserError(self.next(), f"Expecting of {kinds}")
 
     def make_tree(self, tokens):
+        # add a second index for when there is a \n so it can count the lines of code
         self.tokens, self.i = tokens, 0
-        node = Expression.construct(self)
+        node = Statement.construct(self)
 
         if self.next().has("EOF"):
             return node

@@ -4,9 +4,9 @@ from parsing.parser import Parser
 from util.error import LanguageError
 
 def main():
-    print("BOB_Math: ")
+    print("BOBLang: ")
     lexer = Lexer()
-    #parser = Parser()
+    parser = Parser()
 
     while True: 
         line = input("> ")
@@ -14,13 +14,12 @@ def main():
         if line == "": continue
 
         try:
-
             line = SourceLine(line)
             tokens = lexer.make_tokens(line)
             print(tokens)
-            #tree = parser.make_tree(tokens)
+            tree = parser.make_tree(tokens)
+            print(tree)
             #print(tree.interpret())
-
         except LanguageError as error:
                print(error)
         
