@@ -3,6 +3,7 @@ from lexing.source_line import SourceLine
 from parsing.parser import Parser
 from util.error import LanguageError
 
+assign_dict = {}
 def main():
     print("BOBLang: ")
     lexer = Lexer()
@@ -19,7 +20,7 @@ def main():
             print(tokens)
             tree = parser.make_tree(tokens)
             print(tree)
-            #print(tree.interpret())
+            print(tree.interpret(assign_dict))
         except LanguageError as error:
                print(error)
         

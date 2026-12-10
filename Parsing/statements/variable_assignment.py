@@ -14,7 +14,9 @@ class VariableAssignment(Node):
        var = parser.expecting_of("Identifier")
        parser.expecting_of("Operator")
        assign = Expression.construct(parser)
+       
        return cls(var, assign)
 
-    def interpret(self):
-        pass
+    def interpret(self, dict):
+        dict[self.var.string] = self.assign.interpret()
+        return dict
