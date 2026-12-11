@@ -7,10 +7,7 @@ class Token:
         self.string = self.string or "EOF"
 
     def __repr__(self):
-        if self.kind != "NewLine":
-            return f"{self.kind[0]}'{self.string}'"
-        else:
-            return f"{self.kind}{repr(self.string)}"
+        return f"{self.kind}'{self.string}'"
 
     def tree_repr(self, _):
         return repr(self)

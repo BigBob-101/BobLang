@@ -8,12 +8,12 @@ class SourceLine:
     def finished(self):
         return self.locale[1] >= len(self.line)
 
-    def next(self):
+    def curr(self):
         return "EOF" if self.finished() else self.line[self.locale[1]]
 
     # gets the current character, then advances reading position by one(locale[1]+1)
     def take(self):
-        symbol = self.next()
+        symbol = self.curr()
         self.locale[1] += 0 if self.finished() else 1
         return symbol
 

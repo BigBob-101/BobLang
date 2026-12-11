@@ -18,8 +18,8 @@ class UnaryExpression(Node):
 
         return PrimaryExpression.construct(parser)
 
-    def interpret(self):
-        value = self.expression.interpret()
+    def interpret(self,dict):
+        value = self.expression.interpret(dict)
 
         match self.op.string:
             case "+":

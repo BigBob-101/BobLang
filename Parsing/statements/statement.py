@@ -11,4 +11,4 @@ class Statement(Node, ABC):
             return VariableDeclaration.construct(parser)
         elif parser.next().has("bobturn"):
             return ReturnStatement.construct(parser)
-        return parser.expecting_of("VariableDecloration")
+        return parser.expecting_of("Keyword")

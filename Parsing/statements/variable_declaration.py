@@ -11,7 +11,7 @@ class VariableDeclaration(Node):
 
     @classmethod
     def construct(cls, parser):
-        keyword = parser.expecting_of("VariableDecloration")
+        keyword = parser.expecting_of("VariableDeclaration")
         assign = VariableAssignment.construct(parser)
         return cls(keyword, assign)
 

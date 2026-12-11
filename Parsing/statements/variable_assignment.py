@@ -11,12 +11,16 @@ class VariableAssignment(Node):
 
     @classmethod
     def construct(cls, parser):
-       var = parser.expecting_of("Identifier")
-       parser.expecting_of("Operator")
-       assign = Expression.construct(parser)
-       
-       return cls(var, assign)
+        var = parser.expecting_of("Identifier")
+        parser.expecting_of("Equals")
+        assign = Expression.construct(parser) 
+        
+        return cls(var, assign)
+        
+        #raise an error
+        parser.ParserError(parser.next(), f"Expecting a number")
+        
 
     def interpret(self, dict):
-        dict[self.var.string] = self.assign.interpret()
+        dict[self.var.string] = self.assign.interpret(dict)
         return dict

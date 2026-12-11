@@ -1,5 +1,6 @@
 from math import floor, ceil
 from ..node import Node, PrimaryNode
+from util.error import LanguageError
 
 class PrimaryExpression(Node):
     def __init__(self, left, expression, right):
@@ -23,8 +24,8 @@ class PrimaryExpression(Node):
         return PrimaryExpression(left, expression, right)
 
 
-    def interpret(self):
-        value = self.expression.interpret()
+    def interpret(self,dict):
+        value = self.expression.interpret(dict)
 
         match self.left.string:
             case "(":
@@ -39,7 +40,16 @@ class PrimaryExpression(Node):
 class Number(PrimaryNode):
     @classmethod        
     def construct(cls, parser):
-        return Number(parser.expecting_of("Number"))
+        if parser.next().of("Int", "Float"):
+            return Number(parser.expecting_of("Int", "Float"))
+        elif parser.next().of("Identifier"):
+            return Number(parser.expecting_of("Identifier"))
+        raise LanguageError(parser.next(), "must be a number or punctuator")
 
-    def interpret(self):
-        return (float if "." in self.token.string else int)(self.token.string)
+    def interpret(self, assign_dict):
+        if self.token.kind == "Identifier":
+            if self.token.string in assign_dict:
+                return assign_dict.get(self.token.string)
+            raise LanguageError(self.token, f"{self.token.string} has no value")
+        else:
+            return (float if "." in self.token.string else int)(self.token.string)

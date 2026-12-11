@@ -1,5 +1,8 @@
 from abc import ABC, abstractmethod
 
+'''class InterpretError(LanguageError):
+    pass'''
+
 class Node(ABC):
     @property
     def line(self):

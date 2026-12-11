@@ -18,6 +18,7 @@ class Parser:
     def __init__(self):
         self.tokens = None
         self.i = -1
+        self.j = -1
 
     #return the current token in the list
     def next(self):
@@ -40,16 +41,19 @@ class Parser:
     def expecting_of(self, *kinds):
         if self.next().of(*kinds):
             return self.take()
-
+        elif kinds == "Keyword":
+            raise ParserError(self.next(), f"Expecting of {kinds}")
+                
         raise ParserError(self.next(), f"Expecting of {kinds}")
     
     #give the self values and begin to traverse through the files
     def make_tree(self, tokens):
-        # add a second index for when there is a \n so it can count the lines of code
-        self.tokens, self.i = tokens, 0
+        #make sure that when a variable and number are called they can get the variable value
+        self.tokens, self.i, self.j = tokens, 0, 0 #j is for when there is a error and can tell which line has an error
         node = Statement.construct(self)
 
         if self.next().has("EOF"):
+            self.j += 1
             return node
-
+        
         raise ParserError(self.next(), f"Unexpected token {self.next()}")
