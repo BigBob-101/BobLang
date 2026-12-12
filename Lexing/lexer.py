@@ -18,9 +18,10 @@ VARDECLARATION = "VariableDeclaration"
 RETURNSTATEMENT = "ReturnStatement"
 IDENTIFIER = "Identifier"
 EQUALS = "Equals"
-IFSTATEMENT = ""
-ELSESTATEMENT = ""
-WHILESTATEMENT = ""
+IFSTATEMENT = "IfStatement"
+ELIFSTATEMENT = "ElifStatement"
+ELSESTATEMENT = "ElseStatement"
+WHILESTATEMENT = "WhileStatement"
 
 EOF = "EOF"
 
@@ -139,7 +140,7 @@ class Lexer:
 
     def make_keyword(self):
         #keep this simple for now change later and add functions for declarations or return statements and other labels
-        while self.line.curr() in LETTERS + "_" and not self.line.finished():
+        while self.line.curr() in LETTERS + "_"+NUMBERS and not self.line.finished():
             self.line.take()
     
         if self.line.taken() in KEYWORDS:

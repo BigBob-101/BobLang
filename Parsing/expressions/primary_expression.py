@@ -14,7 +14,7 @@ class PrimaryExpression(Node):
     @classmethod
     def construct(cls, parser):
         #check if character is a number or expression
-        if not parser.next().has("(", "|", "_", "^"):
+        if not parser.curr().has("(", "|", "_", "^"):
             return Number.construct(parser)
 
         left = parser.take()
@@ -40,16 +40,17 @@ class PrimaryExpression(Node):
 class Number(PrimaryNode):
     @classmethod        
     def construct(cls, parser):
-        if parser.next().of("Int", "Float"):
+        if parser.curr().of("Int", "Float"):
             return Number(parser.expecting_of("Int", "Float"))
-        elif parser.next().of("Identifier"):
+        elif parser.curr().of("Identifier"):
             return Number(parser.expecting_of("Identifier"))
-        raise LanguageError(parser.next(), "must be a number or punctuator")
+        raise LanguageError(parser.curr(), "must be a number or punctuator")
 
     def interpret(self, assign_dict):
         if self.token.kind == "Identifier":
             if self.token.string in assign_dict:
                 return assign_dict.get(self.token.string)
+            #when the variable has not been assigned throw an error
             raise LanguageError(self.token, f"{self.token.string} has no value")
         else:
             return (float if "." in self.token.string else int)(self.token.string)

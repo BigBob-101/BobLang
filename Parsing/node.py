@@ -67,7 +67,7 @@ class BinaryNode(Node, ABC):
         #recursive, use CFG(Context Free Grammer)
         node = part.construct(parser)
 
-        while parser.next().has(*ops):
+        while parser.curr().has(*ops):
             op = parser.take()
             right = part.construct(parser)
             node = make(node, op, right)

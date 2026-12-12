@@ -11,7 +11,7 @@ class UnaryExpression(Node):
 
     @classmethod
     def construct(cls, parser):
-        if parser.next().has("+", "-", "~"):
+        if parser.curr().has("+", "-", "~"):
             op = parser.take()
             expression = UnaryExpression.construct(parser)
             return UnaryExpression(op, expression)

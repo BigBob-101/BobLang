@@ -6,7 +6,7 @@ class ExponentialExpression(BinaryNode):
     def construct(cls, parser):
         node = UnaryExpression.construct(parser)
 
-        if not parser.next().has("**"):
+        if not parser.curr().has("**"):
             return node
 
         op = parser.take()

@@ -3,8 +3,10 @@ from lexing.source_line import SourceLine
 from parsing.parser import Parser
 from util.error import LanguageError
 
+# work on cleaning up some of the code
+# begin to add an if statement keyword along with boolean operators (>=,<=,==) for math
 def main():
-    print("BOBLang: ")
+    print("BOBLanguage: ")
     assign_dict = {}
     lexer = Lexer()
     parser = Parser()
@@ -20,7 +22,7 @@ def main():
             tokens = lexer.make_tokens(line) 
             #print(tokens)  
 
-            tree = parser.make_tree(tokens)
+            tree = parser.make_tree(tokens, assign_dict)
             #print(tree)
 
             values = tree.interpret(assign_dict)

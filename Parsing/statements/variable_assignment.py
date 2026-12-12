@@ -1,5 +1,6 @@
 from ..node import Node
 from ..expressions.expression import Expression
+from util.error import LanguageError
 
 class VariableAssignment(Node):
     def __init__(self, var, assign):
@@ -16,10 +17,6 @@ class VariableAssignment(Node):
         assign = Expression.construct(parser) 
         
         return cls(var, assign)
-        
-        #raise an error
-        parser.ParserError(parser.next(), f"Expecting a number")
-        
 
     def interpret(self, dict):
         dict[self.var.string] = self.assign.interpret(dict)
