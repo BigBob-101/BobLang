@@ -1,8 +1,8 @@
 from abc import ABC
-from .additive_expression import AdditiveExpression
+from .or_expression import ORExpression
 from ..node import Node
 
 class Expression(Node, ABC):
     @classmethod
     def construct(cls, parser):
-        return AdditiveExpression.construct(parser)
+        return ORExpression.construct(parser)

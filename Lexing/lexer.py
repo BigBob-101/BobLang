@@ -14,14 +14,27 @@ RPAR = "Rparen"
 NUMBERS = "1234567890."
 LETTERS = string.ascii_letters
 
+#Comparison Operators
+GTHAN = "GreaterThan"
+LTHAN = "LessThan"
+EQUALTO = "EqualTo"
+NOTEQUALTO = "NotEqualTo"
+GTHANEQ = "GreaterThanEqual"
+LTHANEQ = "LessThanEqual"
+
 VARDECLARATION = "VariableDeclaration"
 RETURNSTATEMENT = "ReturnStatement"
 IDENTIFIER = "Identifier"
 EQUALS = "Equals"
-IFSTATEMENT = "IfStatement"
+IFSTATEMENT = "IFStatement"
+THANSTATEMENT = "ThanStatement"
 ELIFSTATEMENT = "ElifStatement"
 ELSESTATEMENT = "ElseStatement"
 WHILESTATEMENT = "WhileStatement"
+
+AND = "AND"
+OR = "OR"
+NOT = "NOT"
 
 EOF = "EOF"
 
@@ -30,9 +43,11 @@ KEYWORDS = [
     "bobturn", #return
     "brint", #print
     "bif", #if statement
+    "than",
+    "belif", #ifelse statement
     "belse", #else statment
     "bile", #while
-    "bor" #for 
+    "bor", #for
     ]
 
 class LexerError(LanguageError):
@@ -66,44 +81,66 @@ class Lexer:
 
     #goes to a function for each token type 
     def make_token(self):
+        #PLUS SIGN
         if self.line.curr() == '+':
             self.line.take()
             return self.new_token(PLUS)
-        
+        #MINUS SIGN
         elif self.line.curr() == '-':
             self.line.take()
             return self.new_token(MINUS)
-        
+        #MULTIPLICATION SIGN / EXPONTENTIAL OPERATOR
         elif self.line.curr() == '*':
             self.line.take()
             if self.line.curr() == "*":
                 self.line.take()
                 return self.new_token("operator")
             return self.new_token(MUL)
-        
+        #DIVIDE SIGN
         elif self.line.curr() == "/":
             self.line.take()
             return self.new_token(DIV)
-        
+        #LEFT PARENTHESE 
         elif self.line.curr() == "(":
             self.line.take()
             return self.new_token(LPAR)
-        
+        #RIGHT PARENTHESE
         elif self.line.curr() == ")":
             self.line.take()
             return self.new_token(RPAR)
-        
+        #NUMBERS
         elif self.line.curr() in NUMBERS:
             return self.make_number()
+        #GREATER/LESS THAN
+        elif self.line.curr() == ">":
+            self.line.take()
+            if self.line.curr() == "=":
+                self.line.take()
+                return self.new_token(GTHANEQ)
+            return self.new_token(GTHAN)
         
-         #Keyword (int,float,if,else,while,for,return)
+        elif self.line.curr() == "<":
+            self.line.take()
+            if self.line.curr() == "=":
+                self.line.take()
+                return self.new_token(LTHANEQ)
+            return self.new_token(LTHAN)
+
         elif self.line.curr() in LETTERS+"_":
             return self.make_keyword()
 
         elif self.line.curr() == "=":
             self.line.take()
-            #check if the next char is = for the future
+            if self.line.curr() == "=":
+                self.line.take()
+                return self.new_token(EQUALTO)
             return self.new_token(EQUALS)
+        elif self.line.curr() == "!":
+            self.line.take()
+            if self.line.curr() == "=":
+                self.line.take()
+                return self.new_token(NOTEQUALTO)
+        
         
         elif self.line.curr() in "|_^":
             return self.make_punctuator()
@@ -120,9 +157,7 @@ class Lexer:
         return self.new_token("Punctuator")
 
     def make_operator(self):
-        op = self.line.take()
-        if op == "=" and self.line.curr() == "=":
-            self.line.take()
+        self.line.take()
         return self.new_token("Operator")
 
     def make_number(self):
@@ -140,15 +175,29 @@ class Lexer:
 
     def make_keyword(self):
         #keep this simple for now change later and add functions for declarations or return statements and other labels
-        while self.line.curr() in LETTERS + "_"+NUMBERS and not self.line.finished():
+        while self.line.curr() in LETTERS +"_"+ NUMBERS and not self.line.finished():
             self.line.take()
     
         if self.line.taken() in KEYWORDS:
             if self.line.taken() == "thisnum":
                 return self.new_token(VARDECLARATION)
+            elif self.line.taken() == "bif":
+                return self.new_token(IFSTATEMENT)
+            elif self.line.taken() == "than":
+                return self.new_token(THANSTATEMENT)
+            elif self.line.taken() == "belif":
+                return self.new_token(ELIFSTATEMENT)
+            elif self.line.taken() == "belse":
+                return self.new_token(ELSESTATEMENT)
             elif self.line.taken() == "bobturn":
                 return self.new_token(RETURNSTATEMENT)
-            #add more statements or loops
+        elif self.line.taken() == "AND":
+            return self.new_token(AND)
+        elif self.line.taken() == "OR":
+            return self.new_token(OR)
+        elif self.line.taken() == "NOT":
+            return self.new_token(NOT)
+        #add more statements 
         else:
             if self.line.taken() == "_":
                 return self.make_operator()
