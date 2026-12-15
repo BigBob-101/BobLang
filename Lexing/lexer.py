@@ -30,6 +30,7 @@ IFSTATEMENT = "IFStatement"
 THANSTATEMENT = "ThanStatement"
 ELIFSTATEMENT = "ElifStatement"
 ELSESTATEMENT = "ElseStatement"
+FORSTATEMENT = "ForStatement"
 WHILESTATEMENT = "WhileStatement"
 
 AND = "AND"
